@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendrier républicain français</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="controls" id="controls">
+    <div class="year-select">
+      <div class="century">
+        <label for="century">Century: </label>
+        <select name="century" id="century"></select>
+      </div>
+      <div class="year">
+        <label for="year">Year: </label>
+        <select name="year" id="year"></select>
+      </div>
+    </div>
+    <div class="print">
+      <button id="print">Print / Save as PDF</button>
+    </div>
+  </div>
+  <div class="calendar" id="calendar"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

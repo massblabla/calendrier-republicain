@@ -1,0 +1,367 @@
+@font-face {
+  font-family: dejavu;
+  src: url(assets/fonts/DejaVuSerif.ttf);
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;   
+}
+
+@font-face {
+  font-family: dejavu;
+  src: url(assets/fonts/DejaVuSerif-Bold.ttf);
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --page-w: 210mm;
+  --page-h: 148mm;
+  --margin: 15mm;
+  --gap: 1.5mm;
+  --cols: 30;
+  --rows: 18;
+
+  --inner-w: calc(var(--page-w) - (2 * var(--margin)));
+  --inner-h: calc(var(--page-h) - (2 * var(--margin)));
+
+  --col-w: calc((var(--inner-w) - ((var(--cols) - 1) * var(--gap))) / var(--cols));
+  --row-h: calc((var(--inner-h) - ((var(--rows) - 1) * var(--gap))) / var(--rows));
+
+  --ink: #111111;
+  --paper: #ffffff;
+  --line: 0.35mm solid var(--ink);
+
+  --title-accent: #181818;
+  --title-contents: #8e8d89;
+  --title-text: #ffffff;
+
+  --autumn-accent: #8c5a3c;
+  --autumn-midpoint: #c1a591;
+  --autumn-card: #f5efe6;
+  --autumn-sunday: #f4e4df;
+
+  --winter-accent: #4b6584;
+  --winter-midpoint: #9dacc0;
+  --winter-card: #eef2f6;
+  --winter-sunday: #ede6ec;
+
+  --spring-accent: #4f6d56;
+  --spring-midpoint: #9eb1a1;
+  --spring-card: #eef4ee;
+  --spring-sunday: #ede9e4;
+
+  --summer-accent: #9a7f28;
+  --summer-midpoint: #ccb486;
+  --summer-card: #fbf4e4;
+  --summer-sunday: #f8e8dc;
+
+  --complementaries-accent: #4a4a4a;
+  --complementaries-midpoint: #9e9e9c;
+  --complementaries-card: #f2f1ee;
+  --complementaries-sunday: #f0e4e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: dejavu, serif;
+  font-size: 12pt;
+  background: #e9e9e9;
+}
+
+.sheet {
+  width: var(--page-w);
+  height: var(--page-h);
+  margin: 16px auto;
+  padding: var(--margin);
+  background: var(--paper);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+.grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--col-w));
+  grid-template-rows: repeat(var(--rows), var(--row-h));
+  gap: var(--gap);
+}
+
+.block {
+  /* border: var(--line); */
+  background-color: gray;
+  padding: 1.5mm;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.title-label, .month-label {
+  font-weight: 700;
+  font-size: 21pt;
+}
+
+.title {
+  padding: 0 4.55mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.year-labels {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.republican-year {
+  font-weight: 700;
+  font-size: 18pt;
+}
+
+.day-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-label {
+  font-size: 7pt;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  padding: 2mm;
+}
+
+.republican-day {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  font-weight: 700;
+  font-size: 14pt;
+}
+
+.gregorian-day {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  font-size: 8pt;
+}
+
+.title-page {
+  .title-title {
+    background-color: var(--title-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .contents {
+    background-color: var(--title-contents);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .title-label {
+    color: var(--title-text);
+  }
+
+  .republican-year-title {
+    font-weight: 700;
+    font-size: 56pt;
+  }
+}
+
+.autumn {
+  .title {
+    background-color: var(--autumn-accent);
+  }
+
+  .day-name {
+    background-color: var(--autumn-midpoint);
+    color: var(--autumn-accent);
+  }
+
+  .day {
+    background-color: var(--autumn-card);
+    color: var(--autumn-accent);
+  }
+
+  .sunday {
+    background-color: var(--autumn-sunday);
+  }
+
+  .month-label, .year-label {
+    color: var(--autumn-card);
+  }
+}
+
+.winter {
+  .title {
+    background-color: var(--winter-accent);
+  }
+
+  .day-name {
+    background-color: var(--winter-midpoint);
+    color: var(--winter-accent);
+  }
+
+  .day {
+    background-color: var(--winter-card);
+    color: var(--winter-accent);
+  }
+
+  .sunday {
+    background-color: var(--winter-sunday);
+  }
+
+  .month-label, .year-label {
+    color: var(--autumn-card);
+  }
+}
+
+.spring {
+  .title {
+    background-color: var(--spring-accent);
+  }
+
+  .day-name {
+    background-color: var(--spring-midpoint);
+    color: var(--spring-accent);
+  }
+
+  .day {
+    background-color: var(--spring-card);
+    color: var(--spring-accent);
+  }
+
+  .sunday {
+    background-color: var(--spring-sunday);
+  }
+
+  .month-label, .year-label {
+    color: var(--winter-card);
+  }
+}
+
+.summer {
+  .title {
+    background-color: var(--summer-accent);
+  }
+
+  .day-name {
+    background-color: var(--summer-midpoint);
+    color: var(--summer-accent);
+  }
+
+  .day { 
+    background-color: var(--summer-card);
+    color: var(--summer-accent);
+  }
+
+  .sunday {
+    background-color: var(--summer-sunday);
+  }
+
+  .month-label, .year-label {
+    color: var(--summer-card);
+  }
+}
+
+.complementaries {
+  .title {
+    background-color: var(--complementaries-accent);
+  }
+
+  .day-name {
+    background-color: var(--complementaries-midpoint);
+    color: var(--complementaries-accent);
+  }
+
+  .day, .day-title {
+    background-color: var(--complementaries-card);
+  }
+
+  .sunday {
+    background-color: var(--complementaries-sunday);
+  }
+
+  .day-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .smaller-span {
+    font-size: 4pt;
+  }
+
+  .bigger-span {
+    font-size: 5.8pt;
+    text-align: center;
+  }
+
+  .month-label, .year-label {
+    color: var(--complementaries-card);
+  }
+  
+  .uncomplementary {
+    opacity: 25%;
+  }
+}
+
+@page {
+  size: A5 landscape; /* or: size: 210mm 148mm; */
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: var(--paper);
+  }
+
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    width: var(--page-w);
+    height: var(--page-h);
+  }
+
+  .controls {
+    display: none !important;
+  }
+}
+
+.controls {
+  position: sticky;
+  background-color: #fff;
+  width: 100%;
+  min-height: 5%;
+  top: 0;
+  padding: 5px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.year-select {
+  display: flex;
+  gap: 15px;
+}
