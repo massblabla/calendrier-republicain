@@ -233,6 +233,8 @@ function toRoman(number) {
   return result;
 }
 
+// TODO: Add images to the panels
+
 function setupTitle(year) {  
   createPage("title", "title-page");
 
@@ -451,9 +453,54 @@ function setupControls() {
   const centurySelector = document.getElementById("century");
   const yearSelector = document.getElementById("year");
 
-  // for 
+  for (let i = 0; i < 5; i++) {
+    const jdnFrom = republicanToJdn(i * 100 + 1, 1, 1);
+    const dateFrom = fromJdn(jdnFrom);
+    
+    const jdnTo = republicanToJdn((i + 1) * 100 - 1, 13, isLeapYear((i + 1) * 100 - 1) ? 6 : 5);
+    const dateTo = fromJdn(jdnTo);
+
+    const option = new Option(`${toRoman(i+1)} (${dateFrom.year}-${dateTo.year})`, i + 1);
   
-  setup(235);
+    centurySelector.add(option);
+  }
+
+  function populateYears() {
+    yearSelector.options.length = 0;
+    for (let i = (centurySelector.value - 1) * 100; i < (centurySelector.value) * 100 - 1; i++) {
+      const jdnFrom = republicanToJdn(i + 1, 1, 1);
+      const dateFrom = fromJdn(jdnFrom);
+      
+      const jdnTo = republicanToJdn(i + 1, 13, isLeapYear((i + 1) * 100 - 1) ? 6 : 5);
+      const dateTo = fromJdn(jdnTo);
+
+      const option = new Option(`${toRoman(i+1)} (${dateFrom.year}-${dateTo.year})`, i + 1);
+      yearSelector.add(option);
+    }
+  }
+
+  const today = new Date();
+
+  const jdnFrom = gregorianToJdn(today.getFullYear(), today.getMonth() + 1, today.getDate());
+  const republicanDate = fromJdn(jdnFrom, "republican");
+
+  const century = Math.floor(republicanDate.year / 100) + 1;
+  const year = republicanDate.year;
+
+  centurySelector.value = century;
+
+  centurySelector.addEventListener("input", populateYears);
+  populateYears();
+
+  yearSelector.value = year;
+
+  function renderSelectedYear() {
+    calendarId.replaceChildren();
+    setup(Number.parseInt(yearSelector.value, 10));
+  }
+
+  yearSelector.addEventListener("input", renderSelectedYear);
+  renderSelectedYear();
 }
 
 document.getElementById("print").addEventListener("click", () => window.print());
