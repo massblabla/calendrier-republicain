@@ -1,6 +1,8 @@
 // Calendar system
 
 function isLeapYear(y) {
+  if (y <= 12) return y === 3 || y === 7 || y === 11;
+
   return y % 4000 !== 0 && (y % 400 === 0 || (y % 100 !== 0 && y % 4 === 0));
 }
 
@@ -85,10 +87,6 @@ function fromJdn(jdn, calendar = "gregorian") {
 
   if (calendar === "republican") {
     const EPOCH = 2375840;
-
-    function isLeapYear(y) {
-      return y % 4 === 0 && y % 128 !== 0;
-    }
 
     let days = jdn - EPOCH;
     let year = 1;
