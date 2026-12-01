@@ -369,7 +369,7 @@ function setupMonths(year) {
 }
 
 function setupComplementaries(year) {
-  const monthName = "Jours compleméntaries";
+  const monthName = "Jours complémentaries";
   const month = normalize(monthName);
 
   createPage(month, "complementaries");
@@ -452,7 +452,7 @@ function setupControls() {
   const yearSelector = document.getElementById("year");
 
   for (let i = 0; i < 5; i++) {
-    const jdnFrom = republicanToJdn(i * 100 + 1, 1, 1);
+    const jdnFrom = republicanToJdn(i * 100, 1, 1);
     const dateFrom = fromJdn(jdnFrom);
     
     const jdnTo = republicanToJdn((i + 1) * 100 - 1, 13, isLeapYear((i + 1) * 100 - 1) ? 6 : 5);
@@ -465,7 +465,9 @@ function setupControls() {
 
   function populateYears() {
     yearSelector.options.length = 0;
-    for (let i = (centurySelector.value - 1) * 100; i < (centurySelector.value) * 100 - 1; i++) {
+    for (let i = (centurySelector.value - 1) * 100 - 1; i < (centurySelector.value) * 100 - 1; i++) {
+      if (i === -1) continue;
+
       const jdnFrom = republicanToJdn(i + 1, 1, 1);
       const dateFrom = fromJdn(jdnFrom);
       
@@ -497,6 +499,7 @@ function setupControls() {
     setup(Number.parseInt(yearSelector.value, 10));
   }
 
+  centurySelector.addEventListener("input", renderSelectedYear);
   yearSelector.addEventListener("input", renderSelectedYear);
   renderSelectedYear();
 }
